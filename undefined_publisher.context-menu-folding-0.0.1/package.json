@@ -1,0 +1,104 @@
+{
+	"name": "context-menu-folding",
+	"displayName": "Context Menu Folding",
+	"description": "Adds the code folding/collapsing options to the context menu",
+	"version": "0.0.1",
+	"engines": {
+		"vscode": "^1.99.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "context-menu-folding.helloWorld",
+				"title": "Hello World"
+			},
+			{
+				"command": "editor.fold",
+				"title": "Fold"
+			},
+			{
+				"command": "editor.unfold",
+				"title": "Unfold"
+			},
+			{
+				"command": "editor.foldAll",
+				"title": "Fold All"
+			},
+			{
+				"command": "editor.unfoldAll",
+				"title": "Unfold All"
+			},
+			{
+				"command": "editor.foldRecursively",
+				"title": "Fold Recursively"
+			},
+			{
+				"command": "editor.unfoldRecursively",
+				"title": "Unfold Recursively"
+			}
+		],
+		"menus": {
+			"editor/context": [
+				{
+					"command": "editor.fold",
+					"group": "folding",
+					"when": "editorTextFocus && foldingEnabled"
+				},
+				{
+					"command": "editor.unfold",
+					"group": "folding",
+					"when": "editorTextFocus"
+				},
+				{
+					"command": "editor.foldAll",
+					"group": "folding@1",
+					"when": "editorTextFocus"
+				},
+				{
+					"command": "editor.unfoldAll",
+					"group": "folding@1",
+					"when": "editorTextFocus"
+				},
+				{
+					"command": "editor.foldRecursively",
+					"group": "folding@1",
+					"when": "editorTextFocus"
+				},
+				{
+					"command": "editor.unfoldRecursively",
+					"group": "folding@1",
+					"when": "editorTextFocus"
+				}
+			]
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"pretest": "npm run compile && npm run lint",
+		"lint": "eslint src",
+		"test": "vscode-test"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.99.0",
+		"@types/mocha": "^10.0.10",
+		"@types/node": "20.x",
+		"@typescript-eslint/eslint-plugin": "^8.28.0",
+		"@typescript-eslint/parser": "^8.28.0",
+		"eslint": "^9.23.0",
+		"typescript": "^5.8.2",
+		"@vscode/test-cli": "^0.0.10",
+		"@vscode/test-electron": "^2.4.1"
+	},
+	"__metadata": {
+		"installedTimestamp": 1744904559341,
+		"targetPlatform": "undefined",
+		"size": 9550
+	}
+}
